@@ -1,6 +1,6 @@
 # 18.014 Calculus with Theory: study tracker
 
-Open `index.html` through GitHub Pages to see lectures, assignments and exams with tick boxes.
+Open `index.html` through GitHub Pages to see lectures, recitations, assignments and exams with tick boxes.
 Ticks are saved in the browser you use.
 
 ## Source and licence

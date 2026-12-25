@@ -7,7 +7,7 @@
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 system-ui,sans-serif}
 main{max-width:720px;margin:auto;padding:0 16px 48px}h1{font-size:1.35rem;margin:16px 0 4px}
 nav{position:sticky;top:0;background:var(--bg);display:flex;gap:8px;padding:10px 0;z-index:1}
-nav button{flex:1;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}
+nav button{flex:1;min-width:0;padding:10px 2px;font-size:.85rem!important;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);font-family:inherit}
 nav button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--bg);font-weight:600}
 h2{font-size:.85rem;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:20px 0 8px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
@@ -32,10 +32,11 @@ Lectures(){let h='';for(const l of D.lec){if(l.u)h+=`<h2>${l.u}</h2>`;
  h+=`<div class="card"><h3>Ses ${l.s}: ${esc(l.t)}</h3>`;
  if(!/^Hour exam/.test(l.t)){h+=row(`L${l.s}b`,`<span class="k">Textbook reading:</span> ${l.b}`);
   h+=l.n?row(`L${l.s}n`,`<span class="k">Course notes reading:</span> ${link(l.n)}`):`<div class="row"><span class="k">Course notes reading:</span></div>`;}
- for(const [no,parts] of l.r)h+=`<div class="sub">${row('R'+no,`<span class="k">Recitation ${no}:</span> ${parts.map(link).join('; ')}`)}</div>`;
  h+='</div>';}
  return h+`<h2>Extra</h2><div class="card">${D.extra.map(e=>`<div class="row">${link(e)}</div>`).join('')}</div>`+
- `<p class="note">Page numbers refer to Apostol, Vol. 1. Recitation placement is an estimate from each one's topic.</p>`},
+ `<p class="note">Page numbers refer to Apostol, Vol. 1.</p>`},
+Recitations(){return D.lec.flatMap(l=>l.r.map(([no,parts])=>`<div class="card"><h3>Recitation ${no}</h3><div class="note">After Ses ${l.s}: ${esc(l.t)}</div>${row('R'+no,parts.map(link).join('; '))}</div>`)).join('')+
+ `<p class="note">Page numbers refer to Apostol, Vol. 1. The "After Ses" placement is an estimate from each recitation's topic.</p>`},
 Assignments(){return D.ps.map((p,i)=>`<div class="card"><h3>${p.name}</h3>`+
  p.q.map((q,j)=>row(`P${i+1}q${j}`,link(q))).join('')+row(`P${i+1}s`,link(['Solutions',p.a]))+'</div>').join('')},
 Exams(){return D.ex.map((e,i)=>`<div class="card"><h3>Exam ${i+1}</h3>`+
